@@ -60,3 +60,8 @@ Deployed to **GitHub Pages** at a sub-path, which drives several non-obvious con
 ## Data import (one-off, Python)
 
 `scripts/import_excel.py <supabase_user_uid> [xlsx_path]` reads an Excel export, looks up each row's historical rate, and emits `scripts/import.sql` to paste into the Supabase SQL editor. Requires `pip install -r scripts/requirements.txt`. Rows whose rate can't be fetched get MYR 0 and are fixed manually in-app afterward.
+
+## Keep-alive & backups
+
+- `.github/workflows/keepalive.yml` pings Supabase (anon key, returns nothing under RLS) twice a week so the free-tier project isn't paused after ~7 days of inactivity, and re-enables itself to dodge GitHub's 60-day scheduled-workflow shutoff.
+- `scripts/backup-to-google.gs` is a Google Apps Script the user pastes into script.google.com (not run from this repo). It reads all four tables with the **service_role key** (stored only in the script's Script Properties, never in the repo) and writes a "latest" Google Sheet plus rotating JSON snapshots to Google Drive daily.
